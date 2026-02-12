@@ -1,0 +1,97 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills Listing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>AI Agent Skills Listing</h1>
+        <p class="subtitle">Select skills, write prompt, copy a ready-to-use task template.</p>
+      </div>
+    </header>
+
+    <section class="project-info">
+      <label for="projectRootInput">Project Root</label>
+      <div class="project-row">
+        <input id="projectRootInput" type="text" />
+        <button id="btnPickRoot">Browse</button>
+        <button id="btnRefresh">Refresh</button>
+      </div>
+    </section>
+
+    <section class="composer">
+      <div class="composer-head">
+        <h2>Task Composer</h2>
+        <div class="composer-actions">
+          <button id="btnSelectAll">Select All</button>
+          <button id="btnClearSelection">Clear</button>
+          <button id="btnCopyTask" class="primary">Copy task(...)</button>
+        </div>
+      </div>
+
+      <div class="composer-grid">
+        <div>
+          <label for="categoryInput">category (leave empty by default)</label>
+          <input id="categoryInput" type="text" placeholder="" />
+        </div>
+        <div class="selected-info" id="selectedInfo">Selected: 0</div>
+      </div>
+
+      <label for="promptInput">prompt</label>
+      <textarea
+        id="promptInput"
+        rows="3"
+        placeholder="e.g. Improve web-template page using selected skills"
+      ></textarea>
+
+      <div id="selectedSkills" class="selected-skills">No skills selected.</div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Global Skills</h3>
+          <span id="globalCount"></span>
+        </div>
+        <div id="globalRoots" class="roots"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Path</th>
+              <th>Select</th>
+            </tr>
+          </thead>
+          <tbody id="globalTbody"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Project Skills</h3>
+          <span id="projectCount"></span>
+        </div>
+        <div id="projectRoots" class="roots"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Path</th>
+              <th>Select</th>
+            </tr>
+          </thead>
+          <tbody id="projectTbody"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
